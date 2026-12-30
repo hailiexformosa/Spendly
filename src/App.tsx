@@ -1,104 +1,389 @@
-import { Printer } from 'lucide-react'
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { useTransactions } from './features/transactions/useTransactions'
+import { useBudget } from './features/budget/useBudget'
+import TransactionForm from './features/transactions/TransactionForm'
+import MonthlyReceipt from './features/receipts/MonthlyReceipt'
+import type { Transaction } from './types/transaction'
+import {
+  calculateIncome,
+  calculateExpenses,
+  calculateBalance,
+  calculateRemainingBudget,
+  calculateBudgetPercentage,
+  filterTransactionsByMonth,
+  formatCurrency,
+} from './utils/finance'
 import './App.css'
 
+function getCurrentMonth() {
+  const today = new Date()
+
+  return `${today.getFullYear()}-${String(
+    today.getMonth() + 1,
+  ).padStart(2, '0')}`
+}
+
 function App() {
+  const [month, setMonth] = useState(getCurrentMonth)
+  const [showForm, setShowForm] = useState(false)
+  const [editingBudget, setEditingBudget] = useState(false)
+  const [budgetInput, setBudgetInput] = useState('')
+  const [announcement, setAnnouncement] = useState('')
+
+  const {
+    transactions,
+    addTransaction,
+    deleteTransaction,
+  } = useTransactions()
+
+  const { budget, updateBudget } = useBudget(month)
+
+  const monthlyTransactions = filterTransactionsByMonth(
+    transactions,
+    month,
+  )
+
+  const income = calculateIncome(monthlyTransactions)
+  const expenses = calculateExpenses(monthlyTransactions)
+  const balance = calculateBalance(monthlyTransactions)
+
+  const remaining = calculateRemainingBudget(
+    budget,
+    expenses,
+  )
+
+  const percentage = calculateBudgetPercentage(
+    budget,
+    expenses,
+  )
+
+  const incomeTransactions = monthlyTransactions
+    .filter((transaction) => transaction.type === 'income')
+    .sort((a, b) => b.date.localeCompare(a.date))
+
+  function handleAddTransaction(
+    transaction: Omit<Transaction, 'id'>,
+  ) {
+    addTransaction(transaction)
+    setShowForm(false)
+    setAnnouncement('Transaction added successfully.')
+  }
+
+  function handleDeleteTransaction(id: string) {
+    deleteTransaction(id)
+    setAnnouncement('Transaction removed.')
+  }
+
+  function handleBudgetSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault()
+
+    const value = Number(budgetInput)
+
+    if (
+      !Number.isFinite(value) ||
+      value <= 0 ||
+      value > 1000000
+    ) {
+      return
+    }
+
+    updateBudget(Math.round(value * 100) / 100)
+    setEditingBudget(false)
+    setAnnouncement('Monthly budget updated.')
+  }
+
+  function handleMonthChange(value: string) {
+    if (!value) {
+      return
+    }
+
+    setMonth(value)
+    setShowForm(false)
+    setEditingBudget(false)
+    setAnnouncement('')
+  }
+
   return (
-    <main className="design-preview">
+    <main className="spendly-dashboard">
       <header className="brand-header">
         <h1>spendly.</h1>
+
         <span>EST. 2026 / EUR</span>
       </header>
 
-      <section className="brand-introduction">
+      <div className="dashboard-toolbar">
         <span className="eyebrow">
-          001 / A DIFFERENT KIND OF FINANCE
+          PERSONAL FINANCE / MONTHLY EDITION
         </span>
 
-        <h2>
-          Every penny
-          <br />
-          <em>tells a story.</em>
-        </h2>
+        <label className="month-selector">
+          Viewing
 
-        <p>
-          A little more mindful. A little less complicated.
-          Your spending, on paper.
-        </p>
-      </section>
+          <input
+            type="month"
+            value={month}
+            onChange={(event) =>
+              handleMonthChange(event.target.value)
+            }
+          />
+        </label>
+      </div>
 
-      <section
-        className="receipt-machine"
-        aria-label="Receipt design preview"
-      >
-        <div className="printer">
-          <div className="printer-header">
-            <Printer size={20} aria-hidden="true" />
-            <span>SPENDLY PRINT SYSTEM</span>
-            <span className="printer-status">● READY</span>
+      <div className="dashboard-grid">
+        <section
+          className="dashboard-information"
+          aria-label="Financial overview"
+        >
+          <div className="brand-introduction">
+            <span className="eyebrow">
+              001 / A DIFFERENT KIND OF FINANCE
+            </span>
+
+            <h2>
+              Every penny
+              <br />
+              <em>tells a story.</em>
+            </h2>
+
+            <p>
+              A little more mindful. A little less
+              complicated. Your spending, on paper.
+            </p>
           </div>
 
-          <div className="printer-slot" />
-        </div>
+          <section
+            className="balance-summary"
+            aria-label="Monthly balance"
+          >
+            <span className="summary-label">
+              MONTHLY BALANCE
+            </span>
 
-        <article className="receipt">
-          <div className="receipt-heading">
-            <h3>SPENDLY.</h3>
-            <p>MONTHLY SPENDING RECEIPT</p>
-            <p>DESIGN SAMPLE / NO. 00001</p>
-          </div>
+            <strong className="balance-amount">
+              {formatCurrency(balance)}
+            </strong>
 
-          <div className="receipt-items">
-            <div>
-              <span>Groceries</span>
-              <span>85.00</span>
+            <div className="balance-breakdown">
+              <div>
+                <span>Income</span>
+
+                <strong className="income-amount">
+                  +{formatCurrency(income)}
+                </strong>
+              </div>
+
+              <div>
+                <span>Expenses</span>
+
+                <strong className="expense-amount">
+                  −{formatCurrency(expenses)}
+                </strong>
+              </div>
             </div>
+          </section>
 
-            <div>
-              <span>Clothing</span>
-              <span>120.00</span>
-            </div>
+          {!showForm && (
+            <button
+              type="button"
+              className="new-transaction-button"
+              onClick={() => {
+                setShowForm(true)
+                setAnnouncement('')
+              }}
+            >
+              <Plus size={20} aria-hidden="true" />
+              New transaction
+            </button>
+          )}
 
-            <div>
-              <span>Coffee & dining</span>
-              <span>95.00</span>
-            </div>
+          {showForm && (
+            <TransactionForm
+              key={month}
+              month={month}
+              onSubmit={handleAddTransaction}
+              onCancel={() => setShowForm(false)}
+            />
+          )}
 
-            <div>
-              <span>Transport</span>
-              <span>60.00</span>
-            </div>
+          <aside
+            className="budget-note"
+            aria-label="Monthly budget"
+          >
+            <span className="note-label">
+              NOTE TO SELF:
+            </span>
 
-            <div>
-              <span>Entertainment</span>
-              <span>60.00</span>
-            </div>
-          </div>
+            <strong className="note-amount">
+              {formatCurrency(Math.abs(remaining))}
+              {remaining >= 0 ? ' left!' : ' over!'}
+            </strong>
 
-          <div className="receipt-total">
-            <span>TOTAL EUR</span>
-            <strong>420.00</strong>
-          </div>
+            <p>
+              {remaining >= 0
+                ? 'Small choices make a big difference.'
+                : 'Time to rethink those spending habits.'}
+            </p>
 
-          <div className="receipt-stamp">
-            WITHIN BUDGET
-          </div>
+            <progress
+              className="budget-progress"
+              value={Math.min(percentage, 100)}
+              max={100}
+              aria-label="Monthly budget usage"
+            />
 
-          <div className="receipt-barcode" aria-hidden="true" />
+            <span className="budget-percentage">
+              {percentage.toFixed(0)}% of monthly budget
+              used
+            </span>
 
-          <p className="receipt-footer">
-            THANK YOU FOR SPENDING MINDFULLY.
+            {editingBudget ? (
+              <form
+                className="budget-edit-form"
+                onSubmit={handleBudgetSubmit}
+              >
+                <label htmlFor="budget-input">
+                  Monthly budget (EUR)
+                </label>
+
+                <input
+                  id="budget-input"
+                  type="number"
+                  min="0.01"
+                  max="1000000"
+                  step="0.01"
+                  value={budgetInput}
+                  onChange={(event) =>
+                    setBudgetInput(event.target.value)
+                  }
+                  required
+                />
+
+                <div className="budget-form-actions">
+                  <button type="submit">
+                    Save
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditingBudget(false)
+                    }
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <button
+                type="button"
+                className="edit-budget-button"
+                onClick={() => {
+                  setBudgetInput(String(budget))
+                  setEditingBudget(true)
+                }}
+              >
+                <Pencil size={14} aria-hidden="true" />
+                Edit budget
+              </button>
+            )}
+          </aside>
+
+          <section
+            className="income-ledger"
+            aria-labelledby="income-heading"
+          >
+            <span className="eyebrow">
+              002 / MONEY IN
+            </span>
+
+            <h2 id="income-heading">
+              Income ledger.
+            </h2>
+
+            {incomeTransactions.length === 0 ? (
+              <p className="ledger-empty">
+                No income recorded this month.
+              </p>
+            ) : (
+              <div className="ledger-items">
+                {incomeTransactions.map(
+                  (transaction) => (
+                    <div
+                      className="ledger-item"
+                      key={transaction.id}
+                    >
+                      <div className="ledger-description">
+                        <strong>
+                          {transaction.description}
+                        </strong>
+
+                        <span>
+                          {transaction.category} /{' '}
+                          {transaction.date}
+                        </span>
+                      </div>
+
+                      <strong className="income-amount">
+                        {formatCurrency(
+                          transaction.amount,
+                        )}
+                      </strong>
+
+                      <button
+                        type="button"
+                        className="ledger-delete"
+                        aria-label={`Delete ${transaction.description}`}
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Remove "${transaction.description}"?`,
+                            )
+                          ) {
+                            handleDeleteTransaction(
+                              transaction.id,
+                            )
+                          }
+                        }}
+                      >
+                        <Trash2
+                          size={16}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  ),
+                )}
+              </div>
+            )}
+          </section>
+
+          <p
+            className="dashboard-announcement"
+            role="status"
+          >
+            {announcement}
           </p>
-        </article>
+        </section>
 
-        <aside className="sticky-note">
-          <span>NOTE TO SELF:</span>
-          <strong>€180 left!</strong>
-          <p>Small choices make a big difference.</p>
-        </aside>
-      </section>
+        <div className="dashboard-receipt">
+          <MonthlyReceipt
+            transactions={monthlyTransactions}
+            budget={budget}
+            month={month}
+            onDelete={handleDeleteTransaction}
+          />
+        </div>
+      </div>
 
-      <footer className="preview-footer">
-        <span>SPENDLY © 2026</span>
+      <footer className="dashboard-footer">
+        <span>
+          SPENDLY © {new Date().getFullYear()}
+        </span>
+
         <span>DESIGNED TO MAKE CENTS.</span>
       </footer>
     </main>
