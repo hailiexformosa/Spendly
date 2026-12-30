@@ -31,6 +31,7 @@ function App() {
   const [editingBudget, setEditingBudget] = useState(false)
   const [budgetInput, setBudgetInput] = useState('')
   const [announcement, setAnnouncement] = useState('')
+  const [printVersion, setPrintVersion] = useState(0)
 
   const {
     transactions,
@@ -67,6 +68,11 @@ function App() {
     transaction: Omit<Transaction, 'id'>,
   ) {
     addTransaction(transaction)
+
+    if (transaction.type === 'expense') {
+      setPrintVersion((previous) => previous + 1)
+    }
+
     setShowForm(false)
     setAnnouncement('Transaction added successfully.')
   }
@@ -104,6 +110,7 @@ function App() {
     setMonth(value)
     setShowForm(false)
     setEditingBudget(false)
+    setPrintVersion(0)
     setAnnouncement('')
   }
 
@@ -374,6 +381,7 @@ function App() {
             transactions={monthlyTransactions}
             budget={budget}
             month={month}
+            printVersion={printVersion}
             onDelete={handleDeleteTransaction}
           />
         </div>
