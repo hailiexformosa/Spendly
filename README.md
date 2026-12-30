@@ -1,75 +1,96 @@
-# React + TypeScript + Vite
+# Spendly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*Every penny tells a story.*
 
-Currently, two official plugins are available:
+Spendly is a receipt-inspired personal expense and budget tracking application developed as a creative React showcase project for my professional portfolio.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Design Concept
 
-## React Compiler
+The application draws inspiration from physical thermal receipts, traditional receipt printers and handwritten financial notes. Rather than using a conventional finance dashboard, Spendly presents financial information through a distinctive editorial interface.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The visual identity incorporates paper textures, monospaced typography, perforated receipt edges, animated printing effects, budget stamps and barcode-inspired spending visualisations.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Monthly income and expense tracking
+- Transaction creation, editing and deletion
+- Automatic financial calculations
+- Editable monthly budgets
+- Dynamic monthly spending receipts
+- Within-budget and over-budget indicators
+- Animated receipt printing
+- Category-based spending visualisation
+- Monthly transaction filtering
+- Browser local storage persistence
+- Responsive layouts
+- Reduced-motion support
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Technologies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Technology | Purpose |
+|---|---|
+| React | Component-based user interface |
+| TypeScript | Static typing |
+| Vite | Development and production builds |
+| CSS | Custom styling and animations |
+| Lucide React | Interface icons |
+| Fontsource | Locally hosted typography |
+| Local Storage | Client-side data persistence |
+| ESLint | Code quality checks |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
 
+Clone the repository:
+
+```bash
+git clone https://github.com/hailiexformosa/Spendly.git
+cd Spendly
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Available Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Purpose |
+|---|---|
+| npm run dev | Start the development server |
+| npm run lint | Check code quality |
+| npm run build | Generate the production build |
+| npm run preview | Preview the production build |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
 
+```text
+src/
+├── assets/
+├── components/
+├── features/
+│   ├── budget/
+│   ├── receipts/
+│   └── transactions/
+├── hooks/
+├── styles/
+├── types/
+├── utils/
+├── App.tsx
+├── App.css
+└── main.tsx
 ```
+
+## Data and Privacy
+
+Spendly operates entirely within the browser. Transactions and budgets are stored locally without requiring a database, account registration or external financial services.
+
+The initial records are fictional demonstration data. The application is an educational portfolio project and is not intended to replace professional accounting software or secure financial services.
+
+## Author
+
+**Hailie Jade Formosa**
+
+Creative Computing Student
+
+Developed as part of the Advanced Front-End Development professional portfolio project.
+
+---
+
+*Designed to make cents.*
