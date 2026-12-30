@@ -1,0 +1,141 @@
+.transaction-form {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.transaction-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.form-eyebrow {
+  color: var(--color-stamp);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.transaction-form-header h2 {
+  margin-top: var(--space-sm);
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+}
+
+.form-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.form-close:hover {
+  background: var(--color-canvas);
+}
+
+.form-description {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.transaction-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--color-ink);
+}
+
+.transaction-type button {
+  min-height: 44px;
+  padding: var(--space-sm);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-receipt);
+  font-size: 0.8rem;
+}
+
+.transaction-type button[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.transaction-field {
+  display: grid;
+  gap: var(--space-sm);
+  font-family: var(--font-receipt);
+  font-size: 0.75rem;
+}
+
+.transaction-field input,
+.transaction-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.transaction-field input:focus,
+.transaction-field select:focus {
+  border-color: var(--color-stamp);
+}
+
+.transaction-error {
+  padding: var(--space-sm);
+  border-left: 3px solid var(--color-stamp);
+  color: var(--color-stamp);
+  font-size: 0.8rem;
+}
+
+.print-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-md);
+  border: 0;
+  background: var(--color-stamp);
+  color: var(--color-white);
+  font-family: var(--font-receipt);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+}
+
+.print-button:hover {
+  background: #873326;
+}
+
+.print-button:active {
+  transform: translateY(2px);
+}
+
+.form-footer {
+  padding-top: var(--space-md);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-muted);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .transaction-form {
+    padding: var(--space-md);
+  }
+}

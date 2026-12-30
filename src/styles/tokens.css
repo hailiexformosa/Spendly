@@ -1,0 +1,38 @@
+:root {
+  /* Stationery-inspired colour palette */
+  --color-canvas: #e7e3d8;
+  --color-paper: #fffef6;
+  --color-ink: #24241f;
+  --color-stamp: #ad4231;
+  --color-note: #f4d77d;
+  --color-muted: #716e64;
+  --color-border: #b5b0a5;
+  --color-printer: #292923;
+  --color-success: #426b45;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-receipt: 'IBM Plex Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Layout */
+  --container-width: 1440px;
+
+  /* Paper shadows */
+  --shadow-paper: 2px 4px 12px rgb(36 36 31 / 10%);
+  --shadow-note: 3px 5px 8px rgb(36 36 31 / 15%);
+
+  /* Animation */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}

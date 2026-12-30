@@ -1,0 +1,275 @@
+.design-preview {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.brand-header h1 {
+  font-family: var(--font-body);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.brand-header > span,
+.eyebrow {
+  font-family: var(--font-receipt);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-introduction {
+  padding: var(--space-3xl) 0;
+}
+
+.eyebrow {
+  color: var(--color-stamp);
+}
+
+.brand-introduction h2 {
+  margin: var(--space-md) 0;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.brand-introduction h2 em {
+  color: var(--color-stamp);
+  font-weight: 400;
+}
+
+.brand-introduction p {
+  max-width: 440px;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.receipt-machine {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto var(--space-3xl);
+}
+
+.printer {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-lg);
+  border-radius: 6px;
+  background: var(--color-printer);
+  color: var(--color-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.printer-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-receipt);
+  font-size: 0.7rem;
+}
+
+.printer-status {
+  margin-left: auto;
+  color: #b5d58b;
+  white-space: nowrap;
+}
+
+.printer-slot {
+  height: 12px;
+  margin-top: var(--space-lg);
+  border-radius: 3px;
+  background: #080808;
+  box-shadow: inset 0 3px 4px rgb(0 0 0 / 60%);
+}
+
+.receipt {
+  position: relative;
+  width: 86%;
+  margin: -20px auto 0;
+  padding: 48px 24px 24px;
+  background: var(--color-paper);
+  font-family: var(--font-receipt);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Torn thermal-paper edge */
+.receipt::after {
+  position: absolute;
+  right: 0;
+  bottom: -9px;
+  left: 0;
+  height: 10px;
+  content: '';
+  background: linear-gradient(
+      135deg,
+      var(--color-paper) 50%,
+      transparent 50%
+    ),
+    linear-gradient(
+      225deg,
+      var(--color-paper) 50%,
+      transparent 50%
+    );
+  background-size: 18px 10px;
+}
+
+.receipt-heading {
+  text-align: center;
+}
+
+.receipt-heading h3 {
+  font-family: var(--font-receipt);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.08em;
+}
+
+.receipt-heading p {
+  margin-top: var(--space-xs);
+  font-size: 0.65rem;
+}
+
+.receipt-items {
+  display: grid;
+  gap: 12px;
+  margin: var(--space-lg) 0;
+  padding: var(--space-lg) 0;
+  border-top: 1px dashed var(--color-ink);
+  border-bottom: 1px dashed var(--color-ink);
+}
+
+.receipt-items > div,
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.receipt-items > div {
+  font-size: 0.8rem;
+}
+
+.receipt-total {
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.receipt-total strong {
+  font-size: 1.8rem;
+}
+
+.receipt-stamp {
+  width: fit-content;
+  margin: var(--space-xl) auto;
+  padding: 8px 14px;
+  transform: rotate(-7deg);
+  border: 3px double var(--color-stamp);
+  border-radius: 3px;
+  color: var(--color-stamp);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.receipt-barcode {
+  height: 38px;
+  margin: var(--space-lg) auto var(--space-md);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-ink) 0 2px,
+    transparent 2px 4px,
+    var(--color-ink) 4px 5px,
+    transparent 5px 8px,
+    var(--color-ink) 8px 12px,
+    transparent 12px 15px
+  );
+}
+
+.receipt-footer {
+  font-size: 0.6rem;
+  text-align: center;
+}
+
+.sticky-note {
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  right: -120px;
+  width: 180px;
+  padding: var(--space-lg);
+  transform: rotate(7deg);
+  background: var(--color-note);
+  box-shadow: var(--shadow-note);
+}
+
+.sticky-note span {
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+}
+
+.sticky-note strong {
+  display: block;
+  margin: var(--space-sm) 0;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-style: italic;
+}
+
+.sticky-note p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.preview-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-ink);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+}
+
+@media (max-width: 850px) {
+  .sticky-note {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: var(--space-xl) 0 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .design-preview {
+    padding: var(--space-md);
+  }
+
+  .brand-introduction {
+    padding: var(--space-2xl) 0;
+  }
+
+  .printer {
+    padding: var(--space-md);
+  }
+
+  .printer-header {
+    font-size: 0.6rem;
+  }
+
+  .receipt {
+    width: 94%;
+    padding: 40px 16px 24px;
+  }
+
+  .receipt-items > div {
+    font-size: 0.75rem;
+  }
+}
