@@ -1,0 +1,131 @@
+.spending-breakdown {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border-top: 3px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.breakdown-header {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.breakdown-eyebrow {
+  color: var(--color-stamp);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.breakdown-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.05em;
+}
+
+.breakdown-header p {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.breakdown-categories {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-top: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.breakdown-category {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.breakdown-category-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-receipt);
+  font-size: 0.8rem;
+}
+
+.breakdown-category-heading strong {
+  font-weight: 500;
+}
+
+.breakdown-bar {
+  height: 14px;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-ink) 0 3px,
+    transparent 3px 5px,
+    var(--color-ink) 5px 6px,
+    transparent 6px 9px
+  );
+  transition: width 350ms ease;
+}
+
+.breakdown-percentage {
+  color: var(--color-muted);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+}
+
+.breakdown-highlight {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-left: 3px solid var(--color-stamp);
+  background: var(--color-canvas);
+}
+
+.breakdown-highlight span {
+  font-family: var(--font-receipt);
+  font-size: 0.7rem;
+}
+
+.breakdown-highlight strong {
+  color: var(--color-stamp);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.breakdown-empty {
+  padding: var(--space-lg) 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.breakdown-footer {
+  padding-top: var(--space-md);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-muted);
+  font-family: var(--font-receipt);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .spending-breakdown {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breakdown-bar-fill {
+    transition: none;
+  }
+}

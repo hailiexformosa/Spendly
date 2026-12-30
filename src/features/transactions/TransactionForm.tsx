@@ -13,21 +13,40 @@ import './TransactionForm.css'
 
 interface TransactionFormProps {
   month: string
+  transaction?: Transaction
   onSubmit: (transaction: Omit<Transaction, 'id'>) => void
   onCancel: () => void
 }
 
 function TransactionForm({
   month,
+  transaction,
   onSubmit,
   onCancel,
 }: TransactionFormProps) {
-  const [type, setType] = useState<TransactionType>('expense')
-  const [description, setDescription] = useState('')
-  const [amount, setAmount] = useState('')
-  const [category, setCategory] = useState(expenseCategories[0])
-  const [date, setDate] = useState(`${month}-01`)
+  const [type, setType] = useState<TransactionType>(
+    transaction?.type ?? 'expense',
+  )
+
+  const [description, setDescription] = useState(
+    transaction?.description ?? '',
+  )
+
+  const [amount, setAmount] = useState(
+    transaction ? String(transaction.amount) : '',
+  )
+
+  const [category, setCategory] = useState(
+    transaction?.category ?? expenseCategories[0],
+  )
+
+  const [date, setDate] = useState(
+    transaction?.date ?? `${month}-01`,
+  )
+
   const [error, setError] = useState('')
+
+  const isEditing = Boolean(transaction)
 
   const categories =
     type === 'expense' ? expenseCategories : incomeCategories
@@ -54,7 +73,7 @@ function TransactionForm({
 
     if (
       !Number.isFinite(numericAmount) ||
-      numericAmount <= 0 ||
+      numericAmount < 0.01 ||
       numericAmount > 1000000
     ) {
       setError('Please enter a valid positive amount.')
@@ -81,15 +100,23 @@ function TransactionForm({
     <form
       className="transaction-form"
       onSubmit={handleSubmit}
-      aria-label="New transaction"
+      aria-label={
+        isEditing ? 'Edit transaction' : 'New transaction'
+      }
     >
       <div className="transaction-form-header">
         <div>
           <span className="form-eyebrow">
-            NEW RECORD / 001
+            {isEditing
+              ? 'AMEND RECORD / 002'
+              : 'NEW RECORD / 001'}
           </span>
 
-          <h2>Make it count.</h2>
+          <h2>
+            {isEditing
+              ? 'Rewrite the record.'
+              : 'Make it count.'}
+          </h2>
         </div>
 
         <button
@@ -98,12 +125,14 @@ function TransactionForm({
           onClick={onCancel}
           aria-label="Close transaction form"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
       </div>
 
       <p className="form-description">
-        Every transaction has a story. Let's record yours.
+        {isEditing
+          ? 'A little correction makes all the difference.'
+          : "Every transaction has a story. Let's record yours."}
       </p>
 
       <div
@@ -192,7 +221,10 @@ function TransactionForm({
 
       <button type="submit" className="print-button">
         <Printer size={18} aria-hidden="true" />
-        Print transaction
+
+        {isEditing
+          ? 'Save changes'
+          : 'Print transaction'}
       </button>
 
       <p className="form-footer">

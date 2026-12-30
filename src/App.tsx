@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
 import { useTransactions } from './features/transactions/useTransactions'
 import { useBudget } from './features/budget/useBudget'
 import TransactionForm from './features/transactions/TransactionForm'
 import MonthlyReceipt from './features/receipts/MonthlyReceipt'
+import SpendingBreakdown from './features/receipts/SpendingBreakdown'
 import type { Transaction } from './types/transaction'
 import {
   calculateIncome,
@@ -16,6 +17,7 @@ import {
   formatCurrency,
 } from './utils/finance'
 import './App.css'
+import './styles/transaction-actions.css'
 
 function getCurrentMonth() {
   const today = new Date()
@@ -28,15 +30,22 @@ function getCurrentMonth() {
 function App() {
   const [month, setMonth] = useState(getCurrentMonth)
   const [showForm, setShowForm] = useState(false)
+
+  const [editingTransaction, setEditingTransaction] =
+    useState<Transaction | undefined>(undefined)
+
   const [editingBudget, setEditingBudget] = useState(false)
   const [budgetInput, setBudgetInput] = useState('')
   const [announcement, setAnnouncement] = useState('')
   const [printVersion, setPrintVersion] = useState(0)
 
+  const formContainerRef = useRef<HTMLDivElement>(null)
+
   const {
     transactions,
     addTransaction,
     deleteTransaction,
+    updateTransaction,
   } = useTransactions()
 
   const { budget, updateBudget } = useBudget(month)
@@ -64,21 +73,61 @@ function App() {
     .filter((transaction) => transaction.type === 'income')
     .sort((a, b) => b.date.localeCompare(a.date))
 
-  function handleAddTransaction(
+  useEffect(() => {
+    if (showForm) {
+      formContainerRef.current
+        ?.querySelector<HTMLInputElement>('input')
+        ?.focus()
+    }
+  }, [showForm, editingTransaction])
+
+  function handleNewTransaction() {
+    setEditingTransaction(undefined)
+    setShowForm(true)
+    setAnnouncement('')
+  }
+
+  function handleEditTransaction(transaction: Transaction) {
+    setEditingTransaction(transaction)
+    setShowForm(true)
+    setAnnouncement('')
+  }
+
+  function handleCloseForm() {
+    setShowForm(false)
+    setEditingTransaction(undefined)
+  }
+
+  function handleSaveTransaction(
     transaction: Omit<Transaction, 'id'>,
   ) {
-    addTransaction(transaction)
+    if (editingTransaction) {
+      updateTransaction({
+        ...transaction,
+        id: editingTransaction.id,
+      })
 
-    if (transaction.type === 'expense') {
-      setPrintVersion((previous) => previous + 1)
+      setAnnouncement('Transaction updated successfully.')
+    } else {
+      addTransaction(transaction)
+
+      if (transaction.type === 'expense') {
+        setPrintVersion((previous) => previous + 1)
+      }
+
+      setAnnouncement('Transaction added successfully.')
     }
 
-    setShowForm(false)
-    setAnnouncement('Transaction added successfully.')
+    handleCloseForm()
   }
 
   function handleDeleteTransaction(id: string) {
     deleteTransaction(id)
+
+    if (editingTransaction?.id === id) {
+      handleCloseForm()
+    }
+
     setAnnouncement('Transaction removed.')
   }
 
@@ -91,7 +140,7 @@ function App() {
 
     if (
       !Number.isFinite(value) ||
-      value <= 0 ||
+      value < 0.01 ||
       value > 1000000
     ) {
       return
@@ -108,7 +157,7 @@ function App() {
     }
 
     setMonth(value)
-    setShowForm(false)
+    handleCloseForm()
     setEditingBudget(false)
     setPrintVersion(0)
     setAnnouncement('')
@@ -197,10 +246,7 @@ function App() {
             <button
               type="button"
               className="new-transaction-button"
-              onClick={() => {
-                setShowForm(true)
-                setAnnouncement('')
-              }}
+              onClick={handleNewTransaction}
             >
               <Plus size={20} aria-hidden="true" />
               New transaction
@@ -208,12 +254,15 @@ function App() {
           )}
 
           {showForm && (
-            <TransactionForm
-              key={month}
-              month={month}
-              onSubmit={handleAddTransaction}
-              onCancel={() => setShowForm(false)}
-            />
+            <div ref={formContainerRef}>
+              <TransactionForm
+                key={editingTransaction?.id ?? month}
+                month={month}
+                transaction={editingTransaction}
+                onSubmit={handleSaveTransaction}
+                onCancel={handleCloseForm}
+              />
+            </div>
           )}
 
           <aside
@@ -340,27 +389,43 @@ function App() {
                         )}
                       </strong>
 
-                      <button
-                        type="button"
-                        className="ledger-delete"
-                        aria-label={`Delete ${transaction.description}`}
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              `Remove "${transaction.description}"?`,
-                            )
-                          ) {
-                            handleDeleteTransaction(
-                              transaction.id,
-                            )
+                      <div className="transaction-actions">
+                        <button
+                          type="button"
+                          className="ledger-delete"
+                          aria-label={`Edit ${transaction.description}`}
+                          onClick={() =>
+                            handleEditTransaction(transaction)
                           }
-                        }}
-                      >
-                        <Trash2
-                          size={16}
-                          aria-hidden="true"
-                        />
-                      </button>
+                        >
+                          <Pencil
+                            size={16}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                        <button
+                          type="button"
+                          className="ledger-delete"
+                          aria-label={`Delete ${transaction.description}`}
+                          onClick={() => {
+                            if (
+                              window.confirm(
+                                `Remove "${transaction.description}"?`,
+                              )
+                            ) {
+                              handleDeleteTransaction(
+                                transaction.id,
+                              )
+                            }
+                          }}
+                        >
+                          <Trash2
+                            size={16}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
                     </div>
                   ),
                 )}
@@ -383,6 +448,11 @@ function App() {
             month={month}
             printVersion={printVersion}
             onDelete={handleDeleteTransaction}
+            onEdit={handleEditTransaction}
+          />
+
+          <SpendingBreakdown
+            transactions={monthlyTransactions}
           />
         </div>
       </div>

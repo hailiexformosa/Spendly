@@ -1,4 +1,4 @@
-import { Printer, Trash2 } from 'lucide-react'
+import { Printer, Pencil, Trash2 } from 'lucide-react'
 import type { Transaction } from '../../types/transaction'
 import {
   calculateExpenses,
@@ -13,6 +13,7 @@ interface MonthlyReceiptProps {
   month: string
   printVersion: number
   onDelete: (id: string) => void
+  onEdit: (transaction: Transaction) => void
 }
 
 function MonthlyReceipt({
@@ -21,6 +22,7 @@ function MonthlyReceipt({
   month,
   printVersion,
   onDelete,
+  onEdit,
 }: MonthlyReceiptProps) {
   const expenses = transactions
     .filter((transaction) => transaction.type === 'expense')
@@ -107,17 +109,29 @@ function MonthlyReceipt({
                     {transaction.amount.toFixed(2)}
                   </span>
 
-                  <button
-                    type="button"
-                    className="receipt-delete"
-                    aria-label={`Delete ${transaction.description}`}
-                    title="Delete transaction"
-                    onClick={() =>
-                      handleDelete(transaction)
-                    }
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                  </button>
+                  <div className="transaction-actions">
+                    <button
+                      type="button"
+                      className="receipt-delete"
+                      aria-label={`Edit ${transaction.description}`}
+                      title="Edit transaction"
+                      onClick={() => onEdit(transaction)}
+                    >
+                      <Pencil size={15} aria-hidden="true" />
+                    </button>
+
+                    <button
+                      type="button"
+                      className="receipt-delete"
+                      aria-label={`Delete ${transaction.description}`}
+                      title="Delete transaction"
+                      onClick={() =>
+                        handleDelete(transaction)
+                      }
+                    >
+                      <Trash2 size={15} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               ))
             )}
